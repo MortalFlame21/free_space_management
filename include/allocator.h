@@ -104,7 +104,20 @@ T* allocator::best_fit(size_t sz) {
 
 template <typename T>
 T* allocator::worst_fit(size_t sz) {
-    return nullptr;
+    // a worst fit scan
+    auto worst{blk_free_.begin()};
+    for (auto it{worst}; it != blk_free_.end(); ++it)
+        if ((*it)->size_ >= sz && (*it)->size_ > (*worst)->size_)
+            worst = it;
+
+    if (worst == blk_free_.end())
+        return nullptr;
+
+    (*worst)->flag_ = flag::USED; // validate magic again
+    blk_used_.push_back(*worst);  // move from free to used
+    blk_free_.erase(worst);
+
+    return static_cast<T*>((*worst)->addr_);
 }
 
 template <typename T>
