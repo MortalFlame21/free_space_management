@@ -16,8 +16,11 @@ runner::runner(int num_allocs, int num_deallocs)
 void runner::run() {
     using stgy = allocator::strategy;
 
+    std::cout << "running simulation:\n";
+
     for (int s{}; s < static_cast<int>(stgy::MAX); ++s) {
         auto strategy{static_cast<stgy>(s)};
+        std::cout << allocator::to_string(strategy) << ":\n";
         auto t0{clk::now()};
 
         run_strategy(strategy);
@@ -28,7 +31,10 @@ void runner::run() {
 void runner::run_strategy(allocator::strategy s) {
     std::stack<int*> alloc_st{};
     allocator a(s); // create a new allocator per run
-    for (auto& c : calls_) {
+
+    for (const auto& c : calls_) {
+        std::cout << '\t' << to_string(c) << '\n';
+
         try {
             switch (c) {
             case instruction::ALLOC:
@@ -45,8 +51,8 @@ void runner::run_strategy(allocator::strategy s) {
                 break;
             }
         } catch (allocator::bad_dealloc& e) {
-            std::cerr << "caught: " << e.what() << '\n'
-                      << "\tlikely double free. continuing.\n";
+            std::cerr << "\tcaught: " << e.what() << '\n'
+                      << "\t\tlikely double free. continuing.\n";
         } catch (std::exception& e) {
             throw; // rethrow the likely std::bad_alloc
         }
@@ -62,4 +68,15 @@ void runner::print_strategy(allocator::strategy s, clk::time_point t0,
               << '\t' << cno::duration_cast<cno::microseconds>(d) << '\n'
               << '\t' << cno::duration_cast<cno::milliseconds>(d) << '\n'
               << '\t' << cno::duration_cast<cno::seconds>(d) << '\n';
+}
+
+const char* runner::to_string(instruction i) {
+    switch(i) {
+    case instruction::ALLOC:
+        return "alloc";
+    case instruction::DEALLOC:
+        return "dealloc";
+    default:
+        return "unknown";
+    }
 }
