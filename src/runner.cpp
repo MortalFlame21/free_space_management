@@ -24,7 +24,13 @@ void runner::run() {
         auto t0{clk::now()};
 
         run_strategy(strategy);
-        print_strategy(strategy, t0, clk::now());
+
+        times_[strategy] = clk::now() - t0;
+    }
+
+    std::cout << "\nsummary:\n";
+    for (const auto& [s, d] : times_) {
+        print_strategy(s, d);
     }
 }
 
@@ -59,10 +65,7 @@ void runner::run_strategy(allocator::strategy s) {
     }
 }
 
-// invariant t0 < t1, we assume this
-void runner::print_strategy(allocator::strategy s, clk::time_point t0,
-                            clk::time_point t1) {
-    auto d{t0 - t1};
+void runner::print_strategy(allocator::strategy s, clk::duration d) {
     std::cout << allocator::to_string(s) << '\n'
               << '\t' << cno::duration_cast<cno::nanoseconds>(d) << '\n'
               << '\t' << cno::duration_cast<cno::microseconds>(d) << '\n'
