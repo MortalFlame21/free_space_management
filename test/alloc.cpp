@@ -17,9 +17,17 @@ TEST_CASE("Basic alloc", "[alloc]" ) {
     };
 
     SECTION("int alloc") {
-        ff.alloc<int>();
-        bf.alloc<int>();
-        wf.alloc<int>();
+        auto ff_res{ff.alloc<int>()};
+        auto bf_res{bf.alloc<int>()};
+        auto wf_res{wf.alloc<int>()};
+
+        *ff_res = 42069;
+        *bf_res = 676767;
+        *wf_res = 2180085;
+
+        CHECK(*ff_res == 42069);
+        CHECK(*bf_res == 676767);
+        CHECK(*wf_res == 2180085);
     }
 
     SECTION("benchmark int alloc, first fit") {
@@ -35,9 +43,9 @@ TEST_CASE("Basic alloc", "[alloc]" ) {
     }
 
     SECTION("double alloc") {
-        auto ff_res{ff.alloc<double>()};
-        auto bf_res{bf.alloc<double>()};
-        auto wf_res{wf.alloc<double>()};
+        REQUIRE_NOTHROW(ff.alloc<double>());
+        REQUIRE_NOTHROW(bf.alloc<double>());
+        REQUIRE_NOTHROW(wf.alloc<double>());
     }
 
     SECTION("person_t alloc") {
