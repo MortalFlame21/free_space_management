@@ -20,12 +20,11 @@ This project includes a playground memory allocation functions, `T* allocator::a
 
 ## Usage
 
-### `main.cpp`
-
 ```shell
 cmake -S . -B build
 make -C ./build
 ./build/mem_allocation <NUM_ALLOCATIONS> <NUM_DEALLOCATIONS>
+ctest --test-dir build/ # for testing and benchmarking
 ```
 
 If `<NUM_ALLOCATIONS>` < `<NUM_DEALLOCATIONS>`, `<NUM_ALLOCATIONS>` will be equal to `<NUM_DEALLOCATIONS>`.
