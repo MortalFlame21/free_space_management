@@ -1,4 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/benchmark/catch_benchmark.hpp>
 #include "allocator.h"
 
 TEST_CASE("Basic alloc", "[alloc]" ) {
@@ -54,13 +55,13 @@ TEST_CASE("Basic alloc", "[alloc]" ) {
 
     BENCHMARK("benchmark person_t alloc, first fit") {
         ff.alloc<person_t>();
-    }
+    };
 
     BENCHMARK("benchmark person_t alloc, worst fit") {
         wf.alloc<person_t>();
-    }
+    };
 
     BENCHMARK("benchmark person_t alloc, best fit") {
         bf.alloc<person_t>();
-    }
+    };
 }
